@@ -31,7 +31,8 @@ def compute_shap_values(
     X_background_transformed = preprocess.transform(X_background)
     X_explain_transformed = preprocess.transform(X_explain)
 
-    explainer = shap.LinearExplainer(model, X_background_transformed, feature_perturbation="interventional")
+    masker = shap.maskers.Independent(X_background_transformed)
+    explainer = shap.LinearExplainer(model, masker)
     shap_values = explainer.shap_values(X_explain_transformed)
 
     ohe = preprocess.named_transformers_["cat"]
@@ -67,9 +68,8 @@ def compute_shap_values_with_features(
     X_background_transformed = preprocess.transform(X_background)
     X_explain_transformed = preprocess.transform(X_explain)
 
-    explainer = shap.LinearExplainer(
-        model, X_background_transformed, feature_perturbation="interventional"
-    )
+    masker = shap.maskers.Independent(X_background_transformed)
+    explainer = shap.LinearExplainer(model, masker)
     shap_values = explainer.shap_values(X_explain_transformed)
 
     ohe = preprocess.named_transformers_["cat"]
